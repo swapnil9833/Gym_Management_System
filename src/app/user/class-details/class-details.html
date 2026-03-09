@@ -1,0 +1,17 @@
+<h2>Class Details</h2>
+
+<div *ngIf="fitnessClass">
+
+  <p><strong>Name:</strong> {{ fitnessClass.name }}</p>
+  <p><strong>Trainer:</strong> {{ fitnessClass.trainer }}</p>
+  <p><strong>Duration:</strong> {{ fitnessClass.duration }} mins</p>
+  <p><strong>Time:</strong> {{ fitnessClass.timeSlot }}</p>
+  <p><strong>Type:</strong> {{ fitnessClass.type }}</p>
+  <p><strong>Price:</strong> ₹ {{ fitnessClass.price }}</p>
+  <p><strong>Capacity:</strong> {{ fitnessClass.capacity }}</p>
+
+  <button (click)="bookClass()">
+    Book Now
+  </button>
+
+</div>

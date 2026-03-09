@@ -1,0 +1,87 @@
+
+<div class="container mt-4">
+
+  <div class="card shadow-lg border-0 rounded-4 p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="fw-bold mb-0">Gym Profile Management</h3>
+
+      <button 
+        class="btn btn-primary rounded-pill px-4"
+        (click)="toggleEdit()"
+        *ngIf="!isEditMode">
+        Edit Profile
+      </button>
+    </div>
+
+    <form *ngIf="isEditMode" (ngSubmit)="saveProfile()">
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Gym Name</label>
+        <input type="text" class="form-control" [(ngModel)]="gymProfile.name" name="name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Address</label>
+        <textarea class="form-control" rows="3" [(ngModel)]="gymProfile.address" name="address"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Contact Number</label>
+        <input type="text" class="form-control" [(ngModel)]="gymProfile.contact" name="contact">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" class="form-control" [(ngModel)]="gymProfile.email" name="email">
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Opening Hours</label>
+        <input type="text" class="form-control" [(ngModel)]="gymProfile.openingHours" name="openingHours">
+      </div>
+
+      <div class="d-flex gap-3">
+        <button type="submit" class="btn btn-success rounded-pill px-4">
+          Save Changes
+        </button>
+
+        <button type="button" class="btn btn-secondary rounded-pill px-4" (click)="toggleEdit()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+
+    <div *ngIf="!isEditMode">
+
+      <div class="profile-info mb-3">
+        <strong>Gym Name:</strong>
+        <p>{{ gymProfile.name }}</p>
+      </div>
+
+      <div class="profile-info mb-3">
+        <strong>Address:</strong>
+        <p>{{ gymProfile.address }}</p>
+      </div>
+
+      <div class="profile-info mb-3">
+        <strong>Contact:</strong>
+        <p>{{ gymProfile.contact }}</p>
+      </div>
+
+      <div class="profile-info mb-3">
+        <strong>Email:</strong>
+        <p>{{ gymProfile.email }}</p>
+      </div>
+
+      <div class="profile-info">
+        <strong>Opening Hours:</strong>
+        <p>{{ gymProfile.openingHours }}</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

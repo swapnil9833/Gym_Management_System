@@ -1,0 +1,57 @@
+
+<div class="container mt-4">
+
+  <h2 class="mb-4 fw-bold">Browse Classes</h2>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let cls of classes">
+
+      <div class="card shadow-sm border-0 h-100 rounded-4 class-card">
+
+        <div class="card-body">
+
+          <h5 class="card-title fw-semibold">{{ cls.name }}</h5>
+
+          <p class="text-muted mb-1">
+            <strong>Trainer:</strong> {{ cls.trainer }}
+          </p>
+
+          <p class="text-muted mb-1">
+            <strong>Duration:</strong> {{ cls.duration }} mins
+          </p>
+
+          <p class="text-muted mb-2">
+            <strong>Capacity:</strong> {{ cls.capacity }}
+          </p>
+
+          <h5 class="text-success fw-bold">
+            ₹ {{ cls.price }}
+          </h5>
+
+        </div>
+
+        <div class="card-footer bg-white border-0 d-flex justify-content-between">
+
+          <button 
+            class="btn btn-outline-primary rounded-pill px-3"
+            [routerLink]="['/user/class-details', cls.id]">
+            View Details
+          </button>
+
+         <button 
+  class="btn btn-success rounded-pill px-3"
+  (click)="bookClass(cls)"
+  [disabled]="cls.isBooked">
+
+  {{ cls.isBooked ? 'Booked' : 'Book Now' }}
+
+</button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>

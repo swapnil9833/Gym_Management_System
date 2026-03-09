@@ -1,0 +1,62 @@
+<div class="container-fluid">
+
+  <div class="row mb-4">
+
+    <div class="col-md-4">
+      <div class="card text-bg-primary">
+        <div class="card-body">
+          <h5>Total Classes</h5>
+          <h3>{{ classes.length }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card text-bg-success">
+        <div class="card-body">
+          <h5>Total Bookings</h5>
+          <h3>{{ totalBookings }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card text-bg-warning">
+        <div class="card-body">
+          <h5>Total Revenue</h5>
+          <h3>₹ {{ totalRevenue }}</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h5 class="mb-0">Available Classes</h5>
+    </div>
+    <div class="card-body">
+
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Trainer</th>
+            <th>Duration</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let classItem of classes">
+            <td>{{ classItem.name }}</td>
+            <td>{{ classItem.trainer }}</td>
+            <td>{{ classItem.duration }} mins</td>
+            <td>₹ {{ classItem.price }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+</div>

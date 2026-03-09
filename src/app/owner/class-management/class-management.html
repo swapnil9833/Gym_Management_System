@@ -1,0 +1,167 @@
+<div class="container mt-4">
+
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5 class="mb-0">
+        {{ isEditMode ? 'Edit Class' : 'Add New Class' }}
+      </h5>
+    </div>
+
+    <div class="card-body">
+      <form #classForm="ngForm" (ngSubmit)="submitForm()">
+
+        
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <input type="text"
+              class="form-control"
+              placeholder="Class Name"
+              [(ngModel)]="formData.name"
+              name="name"
+              required>
+          </div>
+
+          <div class="col-md-6">
+            <input type="text"
+              class="form-control"
+              placeholder="Trainer Name"
+              [(ngModel)]="formData.trainer"
+              name="trainer"
+              required>
+          </div>
+        </div>
+
+        
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <input type="number"
+              class="form-control"
+              placeholder="Duration (minutes)"
+              [(ngModel)]="formData.duration"
+              name="duration"
+              required>
+          </div>
+
+          <div class="col-md-6">
+            <input type="number"
+              class="form-control"
+              placeholder="Price"
+              [(ngModel)]="formData.price"
+              name="price"
+              required>
+          </div>
+        </div>
+
+        
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <input type="number"
+              class="form-control"
+              placeholder="Capacity"
+              [(ngModel)]="formData.capacity"
+              name="capacity"
+              required>
+          </div>
+
+          <div class="col-md-6">
+            <select class="form-select"
+  [(ngModel)]="formData.type"
+  name="type"
+  required>
+
+  <option value="" disabled>Select Type</option>
+  <option value="Yoga">Yoga</option>
+  <option value="Cardio">Cardio</option>
+  <option value="Strength">Strength</option>
+  <option value="Wellness">Wellness</option>
+
+</select>
+          </div>
+        </div>
+
+        
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <input type="text"
+              class="form-control"
+              placeholder="Time Slot (Morning / Evening)"
+              [(ngModel)]="formData.timeSlot"
+              name="timeSlot"
+              required>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="btn btn-primary"
+          [disabled]="classForm.invalid">
+
+          {{ isEditMode ? 'Update Class' : 'Add Class' }}
+
+        </button>
+
+        <button *ngIf="isEditMode"
+          type="button"
+          class="btn btn-secondary ms-2"
+          (click)="resetForm(); isEditMode = false">
+          Cancel
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-header">
+      <h5 class="mb-0">All Classes</h5>
+    </div>
+
+    <div class="card-body">
+      <table class="table table-striped table-bordered">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th>
+            <th>Trainer</th>
+            <th>Duration</th>
+            <th>Price</th>
+            <th>Capacity</th>
+            <th>Type</th>
+            <th>Time Slot</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let classItem of classes">
+            <td>{{ classItem.name }}</td>
+            <td>{{ classItem.trainer }}</td>
+            <td>{{ classItem.duration }} mins</td>
+            <td>₹ {{ classItem.price }}</td>
+            <td>{{ classItem.capacity }}</td>
+            <td>{{ classItem.type }}</td>
+            <td>{{ classItem.timeSlot }}</td>
+            <td>
+              <button class="btn btn-sm btn-warning me-2"
+                (click)="editClass(classItem)">
+                Edit
+              </button>
+
+              <button class="btn btn-sm btn-danger"
+                (click)="deleteClass(classItem.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="classes.length === 0">
+            <td colspan="8" class="text-center text-muted">
+              No classes available
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
