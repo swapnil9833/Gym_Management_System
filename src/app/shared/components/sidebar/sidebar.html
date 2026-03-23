@@ -4,30 +4,17 @@
 
 <ul class="nav nav-pills flex-column">
 
-  
-  <ng-container *ngIf="role === 'owner'">
-    <li class="nav-item mb-2">
-      <a class="nav-link text-white" routerLink="/owner/dashboard">Dashboard</a>
-    </li>
-    <li class="nav-item mb-2">
-      <a class="nav-link text-white" routerLink="/owner/classes">Class Management</a>
-    </li>
-    <li class="nav-item mb-2">
-      <a class="nav-link text-white" routerLink="/owner/bookings">Bookings</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link text-white" routerLink="/owner/profile">Profile</a>
-    </li>
-  </ng-container>
+  <li class="nav-item mb-2"
+      *ngFor="let item of menu[role]">
 
-  
-  <ng-container *ngIf="role === 'user'">
-    <li class="nav-item mb-2">
-      <a class="nav-link text-white" routerLink="/user/browse">Browse Classes</a>
-    </li>
-    <li class="nav-item mb-2">
-      <a class="nav-link text-white" routerLink="/user/my-bookings">My Bookings</a>
-    </li>
-  </ng-container>
+    <a class="nav-link text-white"
+       [routerLink]="item.route"
+       routerLinkActive="active">
+
+      {{ item.label }}
+
+    </a>
+
+  </li>
 
 </ul>

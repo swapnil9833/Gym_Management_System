@@ -1,4 +1,3 @@
-
 <div class="landing-container">
 
   <h1 class="title">Welcome to Elite Fitness Club</h1>
@@ -6,18 +5,23 @@
 
   <div class="card-container">
 
-    <div class="role-card" (click)="goToOwner()">
-      <h3>Owner Panel</h3>
-      <p>Manage gym profile, classes, and bookings</p>
-      <button class="btn btn-primary">Continue as Owner</button>
-    </div>
+    <div 
+      class="role-card" 
+      *ngFor="let role of roles"
+    >
+      <h3>{{ role.title }}</h3>
+      <p>{{ role.description }}</p>
 
-    <div class="role-card" (click)="goToUser()">
-      <h3>User Panel</h3>
-      <p>Browse classes and book your sessions</p>
-      <button class="btn btn-success">Continue as User</button>
+      <button 
+        class="btn"
+        [ngClass]="role.buttonClass"
+        (click)="navigate(role.route)">
+        {{ role.buttonText }}
+      </button>
     </div>
 
   </div>
 
 </div>
+
+

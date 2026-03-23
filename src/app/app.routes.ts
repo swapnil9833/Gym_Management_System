@@ -45,11 +45,16 @@ export const routes: Routes = [
         path: '',
         redirectTo: 'browse',
         pathMatch: 'full'
-      }
+      },
+      {
+  path: 'confirm-booking',
+  loadComponent: () =>
+    import('./user/confirm-booking/confirm-booking')
+      .then(m => m.ConfirmBookingComponent)
+}
     ]
   },
 
-  
   {
     path: '**',
     redirectTo: ''

@@ -1,0 +1,42 @@
+<div class="container mt-4" *ngIf="bookingData">
+
+  <div class="card shadow-lg border-0 rounded-4 p-4">
+
+    <h3 class="fw-bold mb-4">Confirm Booking</h3>
+
+    <p><strong>Class:</strong> {{ bookingData.classData.name }}</p>
+    <p><strong>Trainer:</strong> {{ bookingData.classData.trainer }}</p>
+
+    <p><strong>Date:</strong> {{ bookingData.date }}</p>
+    <p><strong>Time:</strong> {{ bookingData.time }}</p>
+
+    <h5 class="text-success fw-bold mb-3">
+      ₹ {{ bookingData.classData.price }}
+    </h5>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">Payment Method</label>
+
+      <select class="form-select" [(ngModel)]="paymentMethod">
+        <option value="UPI">UPI</option>
+        <option value="Card">Card</option>
+        <option value="Cash">Cash</option>
+      </select>
+    </div>
+
+    <div class="card bg-light p-3 mb-3">
+      <h6 class="fw-bold">Booking Summary</h6>
+      <p class="mb-1">Class: {{ bookingData.classData.name }}</p>
+      <p class="mb-1">Date: {{ bookingData.date }}</p>
+      <p class="mb-1">Time: {{ bookingData.time }}</p>
+      <p class="mb-0 fw-bold">Total: ₹ {{ bookingData.classData.price }}</p>
+    </div>
+
+    <button class="btn btn-success w-100"
+            (click)="confirmBooking()">
+      Confirm Booking
+    </button>
+
+  </div>
+
+</div>

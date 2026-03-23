@@ -23,7 +23,16 @@ export class BookingService {
     const savedData = localStorage.getItem(this.storageKey);
 
     if (savedData) {
+
       this.bookings = JSON.parse(savedData);
+
+      this.bookings = this.bookings.map(b => ({
+        ...b,
+        status: b.status ? b.status : 'Pending'
+      }));
+
+      this.saveToStorage();
+
     } else {
 
       this.bookings = [
@@ -55,7 +64,6 @@ export class BookingService {
     this.bookingsSubject.next(this.bookings);
   }
 
-  // Save bookings
   private saveToStorage(): void {
     localStorage.setItem(this.storageKey, JSON.stringify(this.bookings));
   }
@@ -65,9 +73,26 @@ export class BookingService {
   }
 
   addBooking(newBooking: Booking): void {
-    this.bookings.push(newBooking);
+
+    const bookingWithStatus: Booking = {
+      ...newBooking,
+      status: newBooking.status ? newBooking.status : 'Pending'
+    };
+
+    this.bookings.push(bookingWithStatus);
     this.saveToStorage();
     this.bookingsSubject.next(this.bookings);
+  }
+
+  
+  cancelBooking(bookingId: number): void {
+    const booking = this.bookings.find(b => b.id === bookingId);
+
+    if (booking) {
+      booking.status = 'Cancelled';
+      this.saveToStorage();
+      this.bookingsSubject.next(this.bookings);
+    }
   }
 
   updateStatus(bookingId: number, newStatus: BookingStatus): void {
@@ -86,5 +111,4 @@ export class BookingService {
       .filter(b => b.status === 'Confirmed')
       .reduce((total, booking) => total + booking.amountPaid, 0);
   }
-
 }

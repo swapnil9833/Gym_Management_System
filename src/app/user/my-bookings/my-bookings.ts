@@ -11,20 +11,35 @@ import { Booking } from '../../core/models/booking.model';
 })
 export class MyBookingsComponent implements OnInit {
 
-  myBookings: Booking[] = [];  
-  currentUser = 'Rahul Sharma';
+  bookings: Booking[] = [];
+
+  upcomingBookings: Booking[] = [];
+  historyBookings: Booking[] = [];
+
+  today: string = new Date().toISOString().split('T')[0];
 
   constructor(private bookingService: BookingService) {}
 
   ngOnInit(): void {
-    this.bookingService.bookings$.subscribe((data: Booking[]) => {
-      this.myBookings = data.filter(
-        booking => booking.member === this.currentUser
+
+    this.bookingService.bookings$.subscribe(data => {
+
+      this.bookings = data;
+
+      this.upcomingBookings = this.bookings.filter(b =>
+        b.date >= this.today && b.status !== 'Cancelled'
       );
+
+      this.historyBookings = this.bookings.filter(b =>
+        b.date < this.today || b.status === 'Cancelled'
+      );
+
     });
   }
 
-  cancelBooking(id: number): void {
-    this.bookingService.updateStatus(id, 'Cancelled');
+  cancelBooking(id: number) {
+    if (confirm('Are you sure you want to cancel this booking?')) {
+      this.bookingService.cancelBooking(id);
+    }
   }
 }

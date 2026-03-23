@@ -1,32 +1,106 @@
+<div class="container mt-4">
 
-<h2>My Bookings</h2>
+  <div class="card mb-4">
+    <div class="card-header bg-success text-white">
+      <h5 class="mb-0">Upcoming Bookings</h5>
+    </div>
 
-<table border="1" width="100%" *ngIf="myBookings.length > 0">
-  <tr>
-    <th>Class</th>
-    <th>Trainer</th>
-    <th>Date</th>
-    <th>Amount</th>
-    <th>Status</th>
-    <th>Action</th>
-  </tr>
+    <div class="card-body">
 
-  <tr *ngFor="let booking of myBookings">
-    <td>{{ booking.className }}</td>
-    <td>{{ booking.trainer }}</td>
-    <td>{{ booking.date }}</td>
-    <td>₹ {{ booking.amountPaid }}</td>
-    <td>{{ booking.status }}</td>
-    <td>
-      <button
-        *ngIf="booking.status === 'Pending' || booking.status === 'Confirmed'"
-        (click)="cancelBooking(booking.id)">
-        Cancel
-      </button>
-    </td>
-  </tr>
-</table>
+      <table class="table table-bordered" *ngIf="upcomingBookings.length > 0">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Trainer</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Amount</th>
+            <th>Action</th> 
+          </tr>
+        </thead>
 
-<p *ngIf="myBookings.length === 0">
-  No bookings found.
-</p>
+        <tbody>
+          <tr *ngFor="let b of upcomingBookings">
+            <td>{{ b.className }}</td>
+            <td>{{ b.trainer }}</td>
+            <td>{{ b.date }}</td>
+
+            <td>
+              <span class="badge bg-warning text-dark" *ngIf="b.status === 'Pending'">
+                Pending
+              </span>
+
+              <span class="badge bg-success" *ngIf="b.status === 'Confirmed'">
+                Confirmed
+              </span>
+
+              <span class="badge bg-danger" *ngIf="b.status === 'Cancelled'">
+                Cancelled
+              </span>
+            </td>
+
+            <td>₹ {{ b.amountPaid }}</td>
+
+            
+            <td>
+              <button class="btn btn-danger btn-sm"
+                      (click)="cancelBooking(b.id)">
+                Cancel
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="upcomingBookings.length === 0" class="text-muted">
+        No upcoming bookings
+      </p>
+
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-header bg-secondary text-white">
+      <h5 class="mb-0">Booking History</h5>
+    </div>
+
+    <div class="card-body">
+
+      <table class="table table-bordered" *ngIf="historyBookings.length > 0">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Trainer</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let b of historyBookings">
+            <td>{{ b.className }}</td>
+            <td>{{ b.trainer }}</td>
+            <td>{{ b.date }}</td>
+
+            <td>
+              <span class="badge bg-success" *ngIf="b.status === 'Confirmed'">Confirmed</span>
+              <span class="badge bg-warning text-dark" *ngIf="b.status === 'Pending'">Pending</span>
+              <span class="badge bg-danger" *ngIf="b.status === 'Cancelled'">Cancelled</span>
+            </td>
+
+            <td>₹ {{ b.amountPaid }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="historyBookings.length === 0" class="text-muted">
+        No booking history
+      </p>
+
+    </div>
+  </div>
+
+</div>

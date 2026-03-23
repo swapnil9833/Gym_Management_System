@@ -10,6 +10,7 @@ import { BookingService } from '../../core/services/booking.service';
   imports: [CommonModule, FormsModule],
   templateUrl: './booking-management.html'
 })
+
 export class BookingManagement {
 
   selectedStatus: BookingStatus | '' = '';
@@ -25,6 +26,7 @@ export class BookingManagement {
     if (!this.selectedStatus) return this.bookings;
     return this.bookings.filter(
       (b: Booking) => b.status === this.selectedStatus
+      
     );
   }
 

@@ -30,6 +30,7 @@ export class ClassService {
       type: 'Cardio',      
       isBooked: false
     },
+    
     {
       id: 3,
       name: 'Zumba Dance',
@@ -60,7 +61,7 @@ export class ClassService {
     const updated = this.classes.map(cls =>
       cls.id === updatedClass.id ? updatedClass : cls
     );
-    this.classesSubject.next(updated);
+    this.classesSubject.next(updated);   
   }
 
   deleteClass(id: number): void {

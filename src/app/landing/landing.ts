@@ -6,18 +6,33 @@ import { Router } from '@angular/router';
   selector: 'app-landing',
   standalone: true,
   imports: [CommonModule],
-templateUrl: './landing.html',
-styleUrls: ['./landing.css']
+  templateUrl: './landing.html',
+  styleUrls: ['./landing.css']
 })
 export class LandingComponent {
 
   constructor(private router: Router) {}
 
-  goToOwner() {
-    this.router.navigate(['/owner']);
-  }
+  
+  roles = [
+    {
+      title: 'Owner Panel',
+      description: 'Manage gym profile, classes, and bookings',
+      buttonText: 'Continue as Owner',
+      buttonClass: 'btn-primary',
+      route: '/owner'
+    },
+    {
+      title: 'User Panel',
+      description: 'Browse classes and book your sessions',
+      buttonText: 'Continue as User',
+      buttonClass: 'btn-success',
+      route: '/user'
+    }
+  ];
 
-  goToUser() {
-    this.router.navigate(['/user']);
+ 
+  navigate(route: string) {
+    this.router.navigate([route]);
   }
 }

@@ -1,4 +1,3 @@
-
 <div class="container mt-4">
 
   <h2 class="mb-4 fw-bold">Browse Classes</h2>
@@ -20,8 +19,17 @@
             <strong>Duration:</strong> {{ cls.duration }} mins
           </p>
 
-          <p class="text-muted mb-2">
+          <p class="text-muted mb-1">
             <strong>Capacity:</strong> {{ cls.capacity }}
+          </p>
+
+          <p class="text-muted mb-1">
+            <strong>Type:</strong> {{ cls.type }}
+          </p>
+
+          
+          <p class="text-muted mb-1">
+            <strong>Time:</strong> {{ cls.timeSlot }}
           </p>
 
           <h5 class="text-success fw-bold">
@@ -38,14 +46,14 @@
             View Details
           </button>
 
-         <button 
-  class="btn btn-success rounded-pill px-3"
-  (click)="bookClass(cls)"
-  [disabled]="cls.isBooked">
+          <button 
+            class="btn btn-success rounded-pill px-3"
+            (click)="bookClass(cls)"
+            [disabled]="cls.isBooked">
 
-  {{ cls.isBooked ? 'Booked' : 'Book Now' }}
+            {{ cls.isBooked ? 'Booked' : 'Book Now' }}
 
-</button>
+          </button>
 
         </div>
 
